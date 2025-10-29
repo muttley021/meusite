@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Primeira Venda no Orgânico — eBook</title>
+  <meta name="description" content="Aprenda passo a passo como conseguir sua primeira venda de forma 100% orgânica. Estratégias simples para Instagram, Reels, SEO e mensagens que convertem." />
+  <meta property="og:title" content="Primeira Venda no Orgânico — eBook" />
+  <meta property="og:description" content="Estratégias práticas para sua primeira venda sem gastar com tráfego pago." />
+  <meta property="og:image" content="{{ url_for('static', filename='capa_hero.png') }}" />
+  <meta name="author" content="Luis Eduardo" />
+
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --accent: #0bb07f;
+      --accent-dark:#0a8f66;
+      --bg:#0f1724;
+      --muted:#9aa3ad;
+      --card:#ffffff;
+      --radius:14px;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;background:linear-gradient(180deg,#071024 0%, #071323 60%);color:#fff}
+    .container{max-width:1100px;margin:28px auto;padding:22px}
+    header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .brand img{height:64px;width:auto;border-radius:6px;object-fit:cover}
+    .brand h1{margin:0;font-size:18px;letter-spacing:0.4px}
+    nav a{color:var(--muted);text-decoration:none;margin-left:14px;font-weight:600}
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;margin-top:18px}
+    @media(max-width:920px){.hero{grid-template-columns:1fr;}}
+    .card{background:rgba(255,255,255,0.04);border-radius:var(--radius);padding:22px;box-shadow:0 8px 30px rgba(0,0,0,0.5)}
+    .title{font-size:30px;font-weight:800;margin:0 0 8px;color:#fff;line-height:1.05}
+    .eyebrow{display:inline-block;background:linear-gradient(90deg,var(--accent),var(--accent-dark));padding:6px 10px;border-radius:999px;font-weight:800;color:white;font-size:13px}
+    .subtitle{color:var(--muted);margin:10px 0 18px}
+    .price{font-size:28px;color:var(--accent);font-weight:900}
+    .badge-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+    .badge{background:rgba(255,255,255,0.03);padding:8px 12px;border-radius:10px;font-weight:700;color:var(--muted)}
+    .actions{display:flex;gap:12px;margin-top:18px;flex-wrap:wrap}
+    .btn{padding:14px 18px;border-radius:12px;border:0;font-weight:800;cursor:pointer}
+    .btn-primary{background:linear-gradient(90deg,var(--accent),var(--accent-dark));color:white;box-shadow:0 10px 30px rgba(11,176,127,0.15)}
+    .btn-outline{background:transparent;border:2px solid rgba(255,255,255,0.09);color:white}
+    .cover{border-radius:14px;overflow:hidden;box-shadow:0 18px 60px rgba(2,8,23,0.6)}
+    .cover img{width:100%;height:auto;display:block;object-fit:cover;transition:transform .4s ease}
+    .cover img:hover{transform:scale(1.02)}
+    .video-wrap{margin-top:16px;border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,0.04)}
+    .video-wrap iframe{width:100%;height:100%;min-height:220px;border:0;display:block}
+
+    section{margin-top:22px}
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    @media(max-width:920px){.grid-3{grid-template-columns:1fr}}
+    .benefit{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:14px;border-radius:12px}
+    .testimonial{padding:14px;border-radius:12px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.02)}
+    .guarantee{display:flex;gap:12px;align-items:center;margin-top:12px}
+    .guarantee .box{background:#071823;padding:12px;border-radius:10px;color:var(--muted);font-weight:700}
+
+    footer{margin-top:28px;text-align:center;color:var(--muted);font-size:14px;padding-bottom:40px}
+
+    .sticky-buy{position:fixed;right:20px;bottom:20px;background:linear-gradient(90deg,var(--accent),var(--accent-dark));color:white;padding:14px 18px;border-radius:999px;font-weight:900;box-shadow:0 18px 60px rgba(11,176,127,0.15);z-index:999;border:0}
+    .whatsapp-badge{position:fixed;left:20px;bottom:20px;background:#25D366;color:white;border-radius:999px;padding:12px 16px;font-weight:800;box-shadow:0 8px 30px rgba(2,6,23,.15);text-decoration:none;display:flex;align-items:center;gap:10px;z-index:999}
+    .price-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:10px}
+    .old-price{text-decoration:line-through;color:rgba(255,255,255,0.35);font-weight:700}
+    .savings{background:rgba(255,255,255,0.03);padding:6px 8px;border-radius:10px;font-weight:800;color:var(--muted)}
+
+    .small{font-size:13px;color:var(--muted)}
+    .center{text-align:center}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <img src="{{ url_for('static', filename='Gemini_Generated_Image_i3n0gui3n0gui3n0.png') }}" alt="Gemini_Generated_Image_i3n0gui3n0gui3n0.png">
+        <div>
+          <h1 style="margin:0">Primeira Venda no Orgânico</h1>
+          <div class="small">eBook + roteiros prontos • Instagram & TikTok</div>
+        </div>
+      </div>
+
+      <nav>
+        <a href="#conteudo">Conteúdo</a>
+        <a href="#depoimentos">Depoimentos</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+    </header>
+
+    <main class="hero" id="conteudo">
+      <div>
+        <div class="card">
+          <div class="eyebrow">LANÇAMENTO</div>
+          <h2 class="title">Como conseguir sua <span style="color:var(--accent)">primeira venda</span> 100% orgânica</h2>
+          <p class="subtitle">Roteiros, estrutura de oferta e estratégia para transformar seguidores em compradores — passo a passo, sem anúncio pago.</p>
+
+          <div class="price-row">
+            <div class="price">R$8,90</div>
+            <div class="old-price">R$97,00</div>
+            <div class="savings">Você economiza 69%</div>
+          </div>
+
+          <div class="badge-row" aria-hidden>
+            <div class="badge">Guia prático</div>
+            <div class="badge">Reels + CTA prontos</div>
+            <div class="badge">Suporte via WhatsApp</div>
+          </div>
+
+          <div class="actions">
+            <button class="btn btn-primary" onclick="comprar()">COMPRAR AGORA</button>
+            <button class="btn btn-outline" onclick="document.getElementById('video').scrollIntoView({behavior:'smooth'})">VER VÍDEO</button>
+            <a class="btn btn-outline" href="#depoimentos">VER CASOS REAIS</a>
+          </div>
+
+          <div class="guarantee" style="margin-top:14px">
+            <div class="box">✔ Garantia 7 dias</div>
+            <div class="small">Se não obter resultado, devolvemos seu dinheiro — sem burocracia.</div>
+          </div>
+
+          <section style="margin-top:18px">
+            <h3 style="margin:0 0 8px">O que você recebe</h3>
+            <div class="grid-3" style="margin-top:8px">
+              <div class="benefit">
+                <strong>Roteiros prontos</strong>
+                <p class="small">Mensagens e ganchos testados para direct e Reels.</p>
+              </div>
+              <div class="benefit">
+                <strong>Estrutura de oferta</strong>
+                <p class="small">Oferta que converte — sem desconto barato.</p>
+              </div>
+              <div class="benefit">
+                <strong>Checklist de publicação</strong>
+                <p class="small">Passo a passo para publicar e medir resultados.</p>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <section id="depoimentos">
+          <h3 style="margin-top:18px">Depoimentos reais</h3>
+          <div class="grid-3" style="margin-top:12px">
+            <div class="testimonial"><strong>Mariana R.</strong><p class="small">"Fechei minha primeira venda em 10 dias usando só os roteiros."</p></div>
+            <div class="testimonial"><strong>Rafael M.</strong><p class="small">"Simples e direto — converti no direct sem anúncios."</p></div>
+            <div class="testimonial"><strong>Ana P.</strong><p class="small">"Valeu cada centavo. Aplicável e prático."</p></div>
+          </div>
+        </section>
+
+        <section id="faq">
+          <h3 style="margin-top:18px">Perguntas frequentes</h3>
+          <div style="margin-top:8px">
+            <p><strong>Posso aplicar sem ter seguidores?</strong><br><span class="small">Sim — as estratégias funcionam para perfis iniciantes e para quem já tem base.</span></p>
+            <p><strong>É material digital?</strong><br><span class="small">Sim — PDF + templates e roteiros prontos.</span></p>
+          </div>
+        </section>
+      </div>
+
+      <aside>
+        <div class="cover card">
+          <img src="{{ url_for('static', filename='Gemini_Generated_Image_z6n6siz6n6siz6n6.png') }}" alt="Gemini_Generated_Image_z6n6siz6n6siz6n6.png">
+        </div>
+
+        <div class="card" id="video" style="margin-top:16px">
+          <div style="font-weight:800">Trecho em vídeo</div>
+          <div class="video-wrap" style="margin-top:10px">
+            <!-- vídeo que você mandou -->
+            <iframe src="https://www.youtube.com/embed/Lrwvxc9uXhc" allowfullscreen></iframe>
+          </div>
+          <div style="margin-top:12px;display:flex;gap:10px;align-items:center">
+            <img src="{{ url_for('static', filename='Gemini_Generated_Image_z6n6siz6n6siz6n6.png') }}" alt="Pilhas de dinheiro" style="width:78px;height:78px;object-fit:cover;border-radius:8px">
+            <div>
+              <div style="font-weight:800">Transforme visualizações em vendas</div>
+              <div class="small">Aplicável para Instagram, TikTok e Reels</div>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <footer>
+      © <span id="ano"></span> Luis Eduardo — Todos os direitos reservados.
+    </footer>
+  </div>
+
+  <!-- Botões fixos -->
+  <button class="sticky-buy" onclick="comprar()">QUERO COMPRAR — R$8,90</button>
+  <a class="whatsapp-badge" href="https://wa.me/5569993207217?text=Ol%C3%A1%2C+quero+comprar+o+eBook+Primeira+Venda+no+Org%C3%A2nico" target="_blank">💬 Comprar no WhatsApp</a>
+
+  <script>
+    // número usado: 5569993207217 (Brasil +55)
+    function comprar(){
+      const phone = '5569993207217';
+      const text = encodeURIComponent('Olá! Quero comprar o eBook "Primeira Venda no Orgânico".');
+      window.open('https://wa.me/' + phone + '?text=' + text, '_blank');
+    }
+    document.getElementById('ano').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
